@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SénSanté Quiz — Entraînement CM1 / CM2 / Lab1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   DESIGN TOKENS
+   ===================================================== */
+:root {
+  --bg: #0f1417;
+  --bg-2: #151b20;
+  --panel: #1b2329;
+  --panel-2: #222b33;
+  --border: #2a353f;
+  --ink: #e8eef3;
+  --ink-dim: #9aa7b2;
+  --ink-mute: #6b7680;
+  --accent: #d4a574;       /* ocre sable */
+  --accent-2: #7fb069;     /* vert baobab */
+  --danger: #e27d60;       /* terre cuite */
+  --success: #7fb069;
+  --warning: #e4b363;
+  --info: #6ba3be;
+  --ring: rgba(212,165,116,0.35);
+  --shadow: 0 10px 40px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.55;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(212,165,116,0.08), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(127,176,105,0.07), transparent 60%);
+}
+
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+header.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.brand h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-dim);
+}
+.brand p.subtitle {
+  color: var(--ink-dim);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.header-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-align: right;
+  line-height: 1.8;
+}
+.header-meta span { color: var(--accent); }
+
+/* =====================================================
+   CARD / PANEL
+   ===================================================== */
+.card {
+  background: linear-gradient(180deg, var(--panel) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+/* =====================================================
+   HOME SCREEN
+   ===================================================== */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+.stat {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat .n {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat .l {
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.mode-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: inherit;
+  color: inherit;
+}
+.mode-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: #252f37;
+}
+.mode-card .tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mode-card .tag.green { color: var(--success); }
+.mode-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.mode-card p {
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+.mode-card .bullets {
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mode-card .bullets li::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+.rules {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: rgba(212,165,116,0.06);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.rules strong { color: var(--ink); }
+.rules ul { list-style: none; margin-top: 6px; display:flex; flex-direction:column; gap:3px;}
+.rules ul li::before { content:"◆ "; color: var(--accent); font-size: 9px; vertical-align: middle;}
+
+/* =====================================================
+   QUIZ SCREEN
+   ===================================================== */
+.quiz-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.bar-left { display: flex; gap: 12px; align-items: center; }
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--ink-dim);
+}
+.badge.mode { color: var(--accent); border-color: var(--accent); }
+.badge.training { color: var(--success); border-color: var(--success); }
+
+.score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.score-display .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.score-display .value {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+.score-display .max { color: var(--ink-mute); font-size: 16px; }
+
+/* TIMER */
+.timer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.timer-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.08em;
+}
+.timer-bar {
+  height: 6px;
+  background: var(--panel-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--success) 0%, var(--warning) 65%, var(--danger) 100%);
+  transition: width 0.95s linear;
+}
+.timer-fill.warn { animation: pulseBar 0.6s ease infinite; }
+@keyframes pulseBar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* QUESTION */
+.q-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 12px;
+}
+.q-meta .cat { color: var(--accent); }
+.question-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+.question-text code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82em;
+  background: #0b1115;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+/* CHOICES */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+.choice:disabled { cursor: default; }
+.choice .letter {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--accent);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.choice .txt { flex: 1; }
+.choice code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  background: #0b1115;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.choice.correct {
+  background: rgba(127,176,105,0.14);
+  border-color: var(--success);
+}
+.choice.correct .letter { background: var(--success); color: #0f1417; border-color: var(--success);}
+.choice.wrong {
+  background: rgba(226,125,96,0.14);
+  border-color: var(--danger);
+}
+.choice.wrong .letter { background: var(--danger); color: #0f1417; border-color: var(--danger);}
+
+/* EXPLANATION */
+.explanation {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink-dim);
+  display: none;
+}
+.explanation.show { display: block; animation: fadeSlide 0.3s ease; }
+.explanation strong { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; display:block; margin-bottom: 6px;}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ACTION ROW */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--ink);
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+.btn:hover { background: #2b353e; }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1410;
+}
+.btn.primary:hover { background: #e0b485; }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-dim);
+}
+.btn.ghost:hover { color: var(--ink); }
+
+/* =====================================================
+   END / RESULT SCREEN
+   ===================================================== */
+.result-hero {
+  text-align: center;
+  padding: 20px 0 10px;
+}
+.result-hero .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.result-hero .final-score {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(72px, 14vw, 140px);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+.result-hero .final-score small {
+  color: var(--ink-mute);
+  font-size: 0.35em;
+  font-weight: 500;
+}
+.result-hero .verdict {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-dim);
+  margin-top: 8px;
+}
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* =====================================================
+   FEEDBACK FLASH
+   ===================================================== */
+.flash {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  z-index: 100;
+  box-shadow: var(--shadow);
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+  border: 1px solid transparent;
+}
+.flash.show { transform: translateX(0); }
+.flash.good {
+  background: rgba(127,176,105,0.18);
+  color: var(--success);
+  border-color: var(--success);
+}
+.flash.bad {
+  background: rgba(226,125,96,0.18);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 720px) {
+  .app { padding: 20px 14px 60px; }
+  header.top { flex-direction: column; align-items: flex-start; gap: 12px;}
+  .header-meta { text-align: left; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .result-stats { grid-template-columns: repeat(2, 1fr); }
+  .mode-grid { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+  .actions { flex-direction: column-reverse; }
+  .actions .btn { width: 100%; }
+}
+
+.hidden { display: none !important; }
+
+/* FOOTER */
+footer.foot {
+  margin-top: 40px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+footer.foot span { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">LSI 2433 · ESP/UCAD</span>
+      <h1>SénSanté <em>Quiz</em></h1>
+      <p class="subtitle">Entraînement exhaustif — CM1 · CM2 · Lab 1</p>
+    </div>
+    <div class="header-meta">
+      <div>Dr. El Hadji Bassirou TOURÉ</div>
+      <div><span>L2 GLSI</span> · Semestre 4 · 2026</div>
+    </div>
+  </header>
+
+  <!-- =================== HOME SCREEN =================== -->
+  <section id="screen-home" class="card home-hero">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px;">Prêt à tester ce que tu sais ?</div>
+      <h2 style="font-family:'Fraunces',serif;font-size:clamp(24px,3.2vw,32px);font-weight:700;line-height:1.2;">Tout le contenu des 3 documents, <em style="font-style:italic;color:var(--ink-dim);font-weight:500;">sans exception</em>.</h2>
+      <p style="color:var(--ink-dim);margin-top:8px;font-size:14px;">Définitions, concepts, pièges, commandes Git, pipeline ML, PEAS, architecture, sérialisation. Questions aléatoires, jamais la même session deux fois.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="n" id="stat-total">—</div><div class="l">Questions</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Choix / question</div></div>
+      <div class="stat"><div class="n">60<small style="font-size:14px;">s</small></div><div class="l">Timer GLOBAL</div></div>
+      <div class="stat"><div class="n">1→4</div><div class="l">Plage de score</div></div>
+    </div>
+
+    <div class="mode-grid">
+      <button class="mode-card" onclick="startQuiz('chrono')">
+        <span class="tag">Mode 1</span>
+        <h3>Quiz chronométré</h3>
+        <p>Conditions examen. Timer GLOBAL de 60s pour toute la session, score évolutif.</p>
+        <ul class="bullets">
+          <li>Départ à 1 point</li>
+          <li>+1 bonne / -1 mauvaise</li>
+          <li>Score borné entre 1 et 4</li>
+          <li>Score = 4 → victoire immédiate</li>
+          <li>Temps écoulé → fin immédiate</li>
+        </ul>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('training')">
+        <span class="tag green">Mode 2</span>
+        <h3>Entraînement libre</h3>
+        <p>Pas de timer, pas de pression. Explication après chaque réponse.</p>
+        <ul class="bullets">
+          <li>Aucun chrono</li>
+          <li>Feedback pédagogique détaillé</li>
+          <li>Avance à ton rythme</li>
+          <li>Idéal pour réviser avant l'exam</li>
+        </ul>
+      </button>
+    </div>
+
+    <div class="rules">
+      <strong>Règles du mode chronométré (conditions examen)</strong>
+      <ul>
+        <li>Score de départ : <strong>1</strong></li>
+        <li>Bonne réponse : <strong>+1</strong> · Mauvaise réponse : <strong>-1</strong></li>
+        <li>Score minimum : <strong>1</strong> · Score maximum : <strong>4</strong></li>
+        <li>Atteindre <strong>4 = victoire immédiate</strong> (fin du quiz)</li>
+        <li>Timer <strong>GLOBAL de 60 secondes</strong> pour toute la session — ne se réinitialise JAMAIS entre les questions</li>
+        <li>Temps écoulé → fin du quiz immédiatement</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =================== QUIZ SCREEN =================== -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="quiz-bar">
+      <div class="bar-left">
+        <span class="badge" id="mode-badge">MODE CHRONO</span>
+        <span class="badge" id="q-counter">Q 1</span>
+      </div>
+      <div class="score-display">
+        <span class="label">Score</span>
+        <span class="value"><span id="score-current">1</span><span class="max"> / 4</span></span>
+      </div>
+    </div>
+
+    <div class="timer-wrap" id="timer-wrap">
+      <div class="timer-labels">
+        <span>Temps restant (session globale)</span>
+        <span id="timer-text">60 s</span>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+
+    <div class="q-meta">
+      <span class="cat" id="q-category">CATÉGORIE</span>
+      <span id="q-source" style="margin-left:12px;"></span>
+    </div>
+    <div class="question-text" id="question-text">Chargement…</div>
+
+    <div class="choices" id="choices"></div>
+
+    <div class="explanation" id="explanation">
+      <strong>Explication</strong>
+      <span id="explanation-text"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" onclick="quitQuiz()">← Quitter</button>
+      <button class="btn primary hidden" id="btn-next" onclick="nextQuestion()">Question suivante →</button>
+    </div>
+  </section>
+
+  <!-- =================== END SCREEN =================== -->
+  <section id="screen-end" class="card hidden">
+    <div class="result-hero">
+      <div class="eyebrow" id="end-eyebrow">Partie terminée</div>
+      <div class="final-score"><span id="final-score">1</span><small> / 4</small></div>
+      <div class="verdict" id="verdict">—</div>
+    </div>
+
+    <div class="result-stats">
+      <div class="stat"><div class="n" id="res-answered">0</div><div class="l">Questions</div></div>
+      <div class="stat"><div class="n" id="res-correct" style="color:var(--success);">0</div><div class="l">Correctes</div></div>
+      <div class="stat"><div class="n" id="res-wrong" style="color:var(--danger);">0</div><div class="l">Mauvaises</div></div>
+      <div class="stat"><div class="n" id="res-rate">0%</div><div class="l">Taux réussite</div></div>
+    </div>
+
+    <div class="actions" style="margin-top:28px;">
+      <button class="btn ghost" onclick="goHome()">← Accueil</button>
+      <button class="btn primary" onclick="restartSameMode()">Recommencer ↻</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>SénSanté Quiz</span> · Basé intégralement sur CM1 · CM2 · Lab 1 · <span id="year"></span>
+  </footer>
+</div>
+
+<div class="flash" id="flash"></div>
+
+<script>
+/* ==========================================================================
+   BANQUE DE QUESTIONS — Extraite exhaustivement des 3 documents
+   CM1 = Deployment Gap
+   CM2 = Bases IA/ML
+   LAB1 = Git, Python, Structure Projet
+   ========================================================================== */
+const QUESTIONS = [
+
+// ══════════════════════════════════════════════════════════════════
+//  CM1 — LE DEPLOYMENT GAP
+// ══════════════════════════════════════════════════════════════════
+
+  {
+    q: "Nom du projet fil conducteur du cours ?",
+    choices: ["DakarDiag","SénSanté","SenAI","MediSen"],
+    correct: 1,
+    cat: "CM1",
+    exp: "SénSanté."
+  },
+  {
+    q: "Pourcentage de modèles ML jamais déployés en production ?",
+    choices: ["47%","65%","87%","92%"],
+    correct: 2,
+    cat: "CM1",
+    exp: "87% (Gartner / VentureBeat)."
+  },
+  {
+    q: "Nom du fossé entre notebook et production ?",
+    choices: ["Production gap","Deployment gap","Notebook gap","ML gap"],
+    correct: 1,
+    cat: "CM1",
+    exp: "Deployment gap."
+  },
+  {
+    q: "Nombre d'étapes du cycle de vie d'un modèle ML ?",
+    choices: ["4","5","6","7"],
+    correct: 2,
+    cat: "CM1",
+    exp: "6 étapes : Collecter → Entraîner → Sérialiser → Déployer → Servir → Surveiller."
+  },
+  {
+    q: "Première étape du cycle de vie ML ?",
+    choices: ["Entraîner","Sérialiser","Collecter les données","Déployer"],
+    correct: 2,
+    cat: "CM1",
+    exp: "1. Collecter les données."
+  },
+  {
+    q: "Deuxième étape du cycle de vie ML ?",
+    choices: ["Collecter","Sérialiser","Déployer","Entraîner le modèle"],
+    correct: 3,
+    cat: "CM1",
+    exp: "2. Entraîner le modèle."
+  },
+  {
+    q: "Troisième étape du cycle de vie ML ?",
+    choices: ["Déployer","Sérialiser","Servir","Surveiller"],
+    correct: 1,
+    cat: "CM1",
+    exp: "3. Sérialiser (sauvegarder en fichier)."
+  },
+  {
+    q: "Quatrième étape du cycle de vie ML ?",
+    choices: ["Sérialiser","Servir","Déployer (API)","Surveiller"],
+    correct: 2,
+    cat: "CM1",
+    exp: "4. Déployer (API)."
+  },
+  {
+    q: "Cinquième étape du cycle de vie ML ?",
+    choices: ["Sérialiser","Surveiller","Déployer","Servir (prédictions)"],
+    correct: 3,
+    cat: "CM1",
+    exp: "5. Servir (prédictions)."
+  },
+  {
+    q: "Sixième étape du cycle de vie ML ?",
+    choices: ["Servir","Déployer","Surveiller (monitoring)","Sérialiser"],
+    correct: 2,
+    cat: "CM1",
+    exp: "6. Surveiller (monitoring)."
+  },
+  {
+    q: "Étapes du cycle ML couvertes par ce cours ?",
+    choices: ["1 à 3","2 à 4","3 à 5","4 à 6"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Étapes 3 (Sérialiser), 4 (Déployer), 5 (Servir)."
+  },
+  {
+    q: "Nom du fichier du modèle sérialisé ?",
+    choices: ["model.json","model.pkl","model.csv","model.bin"],
+    correct: 1,
+    cat: "CM1",
+    exp: "model.pkl."
+  },
+  {
+    q: "Extension d'un modèle sérialisé avec joblib ?",
+    choices: [".json",".bin",".pkl",".pt"],
+    correct: 2,
+    cat: "CM1",
+    exp: ".pkl"
+  },
+  {
+    q: "Bibliothèque utilisée pour sérialiser le modèle ?",
+    choices: ["pickle uniquement","joblib","numpy","pandas"],
+    correct: 1,
+    cat: "CM1",
+    exp: "joblib (joblib.dump / joblib.load)."
+  },
+  {
+    q: "Commande joblib pour sauvegarder un modèle ?",
+    choices: [
+      "joblib.save(model, 'model.pkl')",
+      "joblib.dump(model, 'model.pkl')",
+      "joblib.store(model, 'model.pkl')",
+      "joblib.export(model, 'model.pkl')"
+    ],
+    correct: 1,
+    cat: "CM1",
+    exp: "joblib.dump(model, 'model.pkl')."
+  },
+  {
+    q: "Commande joblib pour charger un modèle ?",
+    choices: [
+      "joblib.open('model.pkl')",
+      "joblib.read('model.pkl')",
+      "joblib.load('model.pkl')",
+      "joblib.get('model.pkl')"
+    ],
+    correct: 2,
+    cat: "CM1",
+    exp: "joblib.load('model.pkl')."
+  },
+  {
+    q: "Pattern d'architecture utilisé pour exposer le modèle ?",
+    choices: ["Model-in-Client","Model-as-a-Service","Model-in-DB","Model-as-Code"],
+    correct: 1,
+    cat: "CM1",
+    exp: "Model-as-a-Service (MaaS)."
+  },
+  {
+    q: "Framework utilisé pour l'API de SénSanté ?",
+    choices: ["Django","Flask","FastAPI","Express"],
+    correct: 2,
+    cat: "CM1",
+    exp: "FastAPI + uvicorn."
+  },
+  {
+    q: "Bibliothèque ML utilisée dans SénSanté ?",
+    choices: ["TensorFlow","PyTorch","scikit-learn","Keras"],
+    correct: 2,
+    cat: "CM1",
+    exp: "scikit-learn."
+  },
+  {
+    q: "Algorithme ML utilisé par SénSanté ?",
+    choices: ["Réseau de neurones","SVM","Random Forest","k-means"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Random Forest."
+  },
+  {
+    q: "Technologie pour le frontend de SénSanté ?",
+    choices: ["React","Vue.js","HTML + Tailwind CSS","Angular"],
+    correct: 2,
+    cat: "CM1",
+    exp: "HTML + Tailwind CSS."
+  },
+  {
+    q: "LLM utilisé dans SénSanté ?",
+    choices: ["GPT-4","Claude","Llama 3","Gemini"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Llama 3 via Groq API."
+  },
+  {
+    q: "API utilisée pour le LLM dans SénSanté ?",
+    choices: ["OpenAI","Anthropic","Groq","Mistral"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Groq API."
+  },
+  {
+    q: "Outil de déploiement final pour SénSanté ?",
+    choices: ["AWS","Heroku","Docker + HF Spaces","Azure"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Docker + Hugging Face Spaces."
+  },
+  {
+    q: "Outil de versioning utilisé dans ce cours ?",
+    choices: ["SVN","Mercurial","Git + GitHub","Bitbucket"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Git + GitHub."
+  },
+  {
+    q: "Nombre de patients dans le dataset de SénSanté ?",
+    choices: ["100","250","500","1000"],
+    correct: 2,
+    cat: "CM1",
+    exp: "500 patients fictifs."
+  },
+  {
+    q: "Ville / région du dataset de SénSanté ?",
+    choices: ["Thiès","Saint-Louis","Dakar","Tambacounda"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Région de Dakar."
+  },
+  {
+    q: "Nom du fichier de données de SénSanté ?",
+    choices: ["data.csv","patients.csv","patients_dakar.csv","sensante.csv"],
+    correct: 2,
+    cat: "CM1",
+    exp: "patients_dakar.csv."
+  },
+  {
+    q: "Protocole de communication frontend ↔ API ?",
+    choices: ["SSH","FTP","HTTP/JSON","SMTP"],
+    correct: 2,
+    cat: "CM1",
+    exp: "HTTP/JSON."
+  },
+  {
+    q: "Nombre de raisons du deployment gap listées en CM1 ?",
+    choices: ["3","4","5","6"],
+    correct: 2,
+    cat: "CM1",
+    exp: "5 raisons."
+  },
+  {
+    q: "Première raison du deployment gap ?",
+    choices: [
+      "Pas de monitoring",
+      "Pas de versioning",
+      "Pas d'infrastructure",
+      "Pas de communication"
+    ],
+    correct: 2,
+    cat: "CM1",
+    exp: "1. Pas d'infrastructure."
+  },
+  {
+    q: "Deuxième raison du deployment gap ?",
+    choices: [
+      "Pas d'infrastructure",
+      "Pas de reproductibilité",
+      "Pas de versioning",
+      "Pas de monitoring"
+    ],
+    correct: 1,
+    cat: "CM1",
+    exp: "2. Pas de reproductibilité."
+  },
+  {
+    q: "Troisième raison du deployment gap ?",
+    choices: [
+      "Pas d'infrastructure",
+      "Pas de reproductibilité",
+      "Pas de communication",
+      "Pas de monitoring"
+    ],
+    correct: 2,
+    cat: "CM1",
+    exp: "3. Pas de communication."
+  },
+  {
+    q: "Quatrième raison du deployment gap ?",
+    choices: [
+      "Pas d'infrastructure",
+      "Pas de reproductibilité",
+      "Pas de communication",
+      "Pas de versioning"
+    ],
+    correct: 3,
+    cat: "CM1",
+    exp: "4. Pas de versioning."
+  },
+  {
+    q: "Cinquième raison du deployment gap ?",
+    choices: [
+      "Pas de versioning",
+      "Pas de monitoring",
+      "Pas de communication",
+      "Pas d'infrastructure"
+    ],
+    correct: 1,
+    cat: "CM1",
+    exp: "5. Pas de monitoring."
+  },
+  {
+    q: "Nom de l'outil sénégalais de paiement mobile utilisant le ML pour la fraude ?",
+    choices: ["mLouma","InstaDeep","Wave","SénSanté"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Wave."
+  },
+  {
+    q: "Nom de la plateforme agricole sénégalaise utilisant l'IA ?",
+    choices: ["Wave","mLouma","InstaDeep","AgroAI"],
+    correct: 1,
+    cat: "CM1",
+    exp: "mLouma."
+  },
+  {
+    q: "Pays d'origine d'InstaDeep ?",
+    choices: ["Sénégal","Ghana","Tunisie","Kenya"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Tunisie."
+  },
+  {
+    q: "Nombre de métiers principaux dans un projet IA en production ?",
+    choices: ["2","3","4","5"],
+    correct: 2,
+    cat: "CM1",
+    exp: "4 : Data Scientist, ML Engineer, Dev Backend, Dev Frontend."
+  },
+  {
+    q: "Rôle du Data Scientist dans le cycle ML ?",
+    choices: [
+      "Sérialiser et déployer",
+      "Explorer et entraîner le modèle",
+      "Construire le frontend",
+      "Créer l'API"
+    ],
+    correct: 1,
+    cat: "CM1",
+    exp: "Data Scientist : explorer, entraîner, évaluer le modèle."
+  },
+  {
+    q: "Rôle du ML Engineer ?",
+    choices: [
+      "Explorer et entraîner",
+      "Construire l'interface",
+      "Sérialiser, déployer, Docker, MLflow",
+      "Gérer la base de données"
+    ],
+    correct: 2,
+    cat: "CM1",
+    exp: "ML Engineer : sérialiser, déployer, Docker, MLflow."
+  },
+  {
+    q: "Méthodologie de développement utilisée dans ce cours (labs successifs) ?",
+    choices: ["Cascade","Waterfall","Incrémentale / Agile","Spirale"],
+    correct: 2,
+    cat: "CM1",
+    exp: "Développement incrémental / Agile."
+  },
+  {
+    q: "Tag Git de la version finale déployée (Lab 6) ?",
+    choices: ["v4","v5","v1.0","v6"],
+    correct: 2,
+    cat: "CM1",
+    exp: "v1.0 — déploiement Docker + HF Spaces."
+  },
+  {
+    q: "Événement final du semestre ?",
+    choices: ["Hackathon","Démo Day","Soutenance","Examen final"],
+    correct: 1,
+    cat: "CM1",
+    exp: "Démo Day."
+  },
+  {
+    q: "Diagnostics cibles de SénSanté (4 classes) ?",
+    choices: [
+      "Diabète, hypertension, cancer, sain",
+      "Paludisme, grippe, typhoïde, sain",
+      "COVID, dengue, rougeole, sain",
+      "Paludisme, tuberculose, VIH, sain"
+    ],
+    correct: 1,
+    cat: "CM1",
+    exp: "Paludisme, grippe, typhoïde, sain."
+  },
+  {
+    q: "Nombre de classes cibles (diagnostics) dans SénSanté ?",
+    choices: ["2","3","4","5"],
+    correct: 2,
+    cat: "CM1",
+    exp: "4 : paludisme, grippe, typhoïde, sain."
+  },
+  {
+    q: "Objectif de précision du diagnostic dans SénSanté ?",
+    choices: ["> 70%","> 85%","> 95%","100%"],
+    correct: 1,
+    cat: "CM1",
+    exp: "> 85%."
+  },
+
+// ══════════════════════════════════════════════════════════════════
+//  CM2 — BASES IA / ML
+// ══════════════════════════════════════════════════════════════════
+
+  {
+    q: "Relation entre IA, ML et DL ?",
+    choices: ["IA ⊂ ML ⊂ DL","DL ⊂ ML ⊂ IA","ML = IA = DL","DL ⊂ IA ⊂ ML"],
+    correct: 1,
+    cat: "CM2",
+    exp: "DL ⊂ ML ⊂ IA."
+  },
+  {
+    q: "Le plus grand ensemble parmi IA, ML, DL ?",
+    choices: ["Deep Learning","Machine Learning","Intelligence Artificielle","Tous égaux"],
+    correct: 2,
+    cat: "CM2",
+    exp: "Intelligence Artificielle englobe ML qui englobe DL."
+  },
+  {
+    q: "Définition du Machine Learning en une phrase ?",
+    choices: [
+      "Programmer des règles à la main",
+      "Apprendre des règles à partir d'exemples",
+      "Construire des interfaces web",
+      "Stocker des données dans une base"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "ML = apprendre des règles à partir d'exemples."
+  },
+  {
+    q: "Formule de la programmation classique ?",
+    choices: [
+      "Données + Résultats → Règles",
+      "Règles + Données → Résultat",
+      "Modèle + Données → Règles",
+      "Résultats + Règles → Données"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "Classique : Règles + Données → Résultat."
+  },
+  {
+    q: "Formule du Machine Learning ?",
+    choices: [
+      "Règles + Données → Résultat",
+      "Données + Résultats → Règles",
+      "Modèle + Règles → Données",
+      "Résultats + Données → Modèle"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "ML : Données + Résultats → Règles (le modèle)."
+  },
+  {
+    q: "Nom du Deep Learning en français ?",
+    choices: [
+      "Apprentissage supervisé",
+      "Apprentissage par renforcement",
+      "Apprentissage profond",
+      "Apprentissage non supervisé"
+    ],
+    correct: 2,
+    cat: "CM2",
+    exp: "Apprentissage profond (réseaux de neurones profonds)."
+  },
+  {
+    q: "Nombre de types d'apprentissage en ML ?",
+    choices: ["2","3","4","5"],
+    correct: 1,
+    cat: "CM2",
+    exp: "3 : supervisé, non supervisé, par renforcement."
+  },
+  {
+    q: "Nom des 3 types d'apprentissage en ML ?",
+    choices: [
+      "Supervisé, semi-supervisé, profond",
+      "Supervisé, non supervisé, par renforcement",
+      "Classifié, groupé, renforcé",
+      "Actif, passif, hybride"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "Supervisé, non supervisé, par renforcement."
+  },
+  {
+    q: "Type d'apprentissage utilisé par SénSanté ?",
+    choices: ["Non supervisé","Par renforcement","Supervisé","Semi-supervisé"],
+    correct: 2,
+    cat: "CM2",
+    exp: "Apprentissage supervisé."
+  },
+  {
+    q: "Définition de l'apprentissage supervisé ?",
+    choices: [
+      "Données sans étiquettes, l'algo cherche des structures",
+      "L'agent apprend par essai-erreur avec récompenses",
+      "Données étiquetées : pour chaque X on connaît y",
+      "Apprentissage sans données"
+    ],
+    correct: 2,
+    cat: "CM2",
+    exp: "Supervisé : données étiquetées (X → y connu)."
+  },
+  {
+    q: "Définition de l'apprentissage non supervisé ?",
+    choices: [
+      "Données étiquetées : pour chaque X on connaît y",
+      "Données sans étiquettes, l'algo cherche des structures cachées",
+      "L'agent apprend par essai-erreur",
+      "Apprentissage avec un professeur"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "Non supervisé : données sans étiquettes, cherche des structures (clusters...)."
+  },
+  {
+    q: "Définition de l'apprentissage par renforcement ?",
+    choices: [
+      "Données étiquetées : pour chaque X on connaît y",
+      "Données sans étiquettes",
+      "L'agent apprend par essai-erreur avec récompenses (+/-)",
+      "Apprentissage avec un dataset CSV"
+    ],
+    correct: 2,
+    cat: "CM2",
+    exp: "Renforcement : essai-erreur, récompenses positives/négatives."
+  },
+  {
+    q: "Type d'apprentissage dont le résultat est un nombre continu ?",
+    choices: ["Classification","Régression","Clustering","Renforcement"],
+    correct: 1,
+    cat: "CM2",
+    exp: "Régression → sortie numérique continue."
+  },
+  {
+    q: "Type d'apprentissage dont le résultat est une catégorie ?",
+    choices: ["Régression","Clustering","Classification","Renforcement"],
+    correct: 2,
+    cat: "CM2",
+    exp: "Classification → sortie catégorielle."
+  },
+  {
+    q: "SénSanté fait de la classification ou de la régression ?",
+    choices: ["Régression","Classification","Clustering","Renforcement"],
+    correct: 1,
+    cat: "CM2",
+    exp: "Classification (sortie = catégorie : paludisme, grippe, typhoïde, sain)."
+  },
+  {
+    q: "Algorithme classique de clustering ?",
+    choices: ["Random Forest","SVM","k-means","k-NN"],
+    correct: 2,
+    cat: "CM2",
+    exp: "k-means."
+  },
+  {
+    q: "Nom du cadre décrivant un agent intelligent ?",
+    choices: ["REST","PEAS","CRUD","ACID"],
+    correct: 1,
+    cat: "CM2",
+    exp: "PEAS."
+  },
+  {
+    q: "Signification de PEAS ?",
+    choices: [
+      "Python, Environnement, API, Serveur",
+      "Performance, Environnement, Actionneurs, Capteurs",
+      "Prédiction, Évaluation, Apprentissage, Score",
+      "Programme, Exécution, Action, Sortie"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "P=Performance, E=Environnement, A=Actionneurs, S=Sensors (Capteurs)."
+  },
+  {
+    q: "P dans PEAS ?",
+    choices: ["Programme","Performance","Prédiction","Paramètre"],
+    correct: 1,
+    cat: "CM2",
+    exp: "P = Performance."
+  },
+  {
+    q: "E dans PEAS ?",
+    choices: ["Entrée","Exécution","Environnement","Évaluation"],
+    correct: 2,
+    cat: "CM2",
+    exp: "E = Environnement."
+  },
+  {
+    q: "A dans PEAS ?",
+    choices: ["API","Algorithme","Actionneurs","Apprentissage"],
+    correct: 2,
+    cat: "CM2",
+    exp: "A = Actionneurs."
+  },
+  {
+    q: "S dans PEAS ?",
+    choices: ["Système","Score","Serveur","Sensors (Capteurs)"],
+    correct: 3,
+    cat: "CM2",
+    exp: "S = Sensors = Capteurs."
+  },
+  {
+    q: "Performance (P) de SénSanté dans le cadre PEAS ?",
+    choices: [
+      "Vitesse du serveur",
+      "Précision du diagnostic (> 85%)",
+      "Nombre d'utilisateurs",
+      "Coût mensuel"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "P = précision du diagnostic, objectif > 85%."
+  },
+  {
+    q: "Environnement (E) de SénSanté dans le cadre PEAS ?",
+    choices: [
+      "Serveur cloud AWS",
+      "Navigateur web",
+      "Postes de santé au Sénégal, agents communautaires",
+      "Terminal Linux"
+    ],
+    correct: 2,
+    cat: "CM2",
+    exp: "E = postes de santé au Sénégal, agents communautaires."
+  },
+  {
+    q: "Actionneurs (A) de SénSanté dans le cadre PEAS ?",
+    choices: [
+      "Clavier et souris",
+      "Afficher diagnostic + probabilité + explication",
+      "Serveur qui répond",
+      "Base de données"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "A = afficher le diagnostic, la probabilité et l'explication."
+  },
+  {
+    q: "Capteurs/Sensors (S) de SénSanté dans le cadre PEAS ?",
+    choices: [
+      "Caméras et microphones",
+      "Thermomètres connectés",
+      "Formulaire web (âge, température, symptômes)",
+      "Logs serveur"
+    ],
+    correct: 2,
+    cat: "CM2",
+    exp: "S = formulaire web (âge, température, toux, fatigue, etc.)."
+  },
+  {
+    q: "Nombre d'étapes du pipeline ML simplifié ?",
+    choices: ["3","4","5","6"],
+    correct: 2,
+    cat: "CM2",
+    exp: "5 étapes."
+  },
+  {
+    q: "Étape 1 du pipeline ML ?",
+    choices: ["Features","Entraîner","Données brutes","Évaluer"],
+    correct: 2,
+    cat: "CM2",
+    exp: "Étape 1 : Données brutes."
+  },
+  {
+    q: "Étape 2 du pipeline ML ?",
+    choices: ["Données brutes","Features (variables)","Entraîner","Évaluer"],
+    correct: 1,
+    cat: "CM2",
+    exp: "Étape 2 : Features (variables)."
+  },
+  {
+    q: "Étape 3 du pipeline ML ?",
+    choices: ["Features","Évaluer","Prédire","Entraîner le modèle"],
+    correct: 3,
+    cat: "CM2",
+    exp: "Étape 3 : Entraîner le modèle."
+  },
+  {
+    q: "Étape 4 du pipeline ML ?",
+    choices: ["Entraîner","Prédire","Évaluer le modèle","Features"],
+    correct: 2,
+    cat: "CM2",
+    exp: "Étape 4 : Évaluer le modèle."
+  },
+  {
+    q: "Étape 5 du pipeline ML ?",
+    choices: ["Évaluer","Entraîner","Features","Prédire"],
+    correct: 3,
+    cat: "CM2",
+    exp: "Étape 5 : Prédire."
+  },
+  {
+    q: "Ordre correct du pipeline ML ?",
+    choices: [
+      "Features → Données → Entraîner → Prédire → Évaluer",
+      "Données → Features → Entraîner → Évaluer → Prédire",
+      "Entraîner → Données → Évaluer → Features → Prédire",
+      "Données → Entraîner → Features → Évaluer → Prédire"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "Données → Features → Entraîner → Évaluer → Prédire."
+  },
+  {
+    q: "Définition d'une feature en ML ?",
+    choices: [
+      "Une fonctionnalité du frontend",
+      "Une caractéristique mesurable d'un exemple (colonne d'entrée)",
+      "Un bug corrigé",
+      "Un paramètre serveur"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "Feature = caractéristique mesurable (colonne d'entrée X)."
+  },
+  {
+    q: "Notation ML pour les variables d'entrée ?",
+    choices: ["y","f","X","w"],
+    correct: 2,
+    cat: "CM2",
+    exp: "X = features (variables d'entrée)."
+  },
+  {
+    q: "Notation ML pour la variable de sortie (label) ?",
+    choices: ["X","f","w","y"],
+    correct: 3,
+    cat: "CM2",
+    exp: "y = label / cible (variable de sortie)."
+  },
+  {
+    q: "Dans patients_dakar.csv, quelle colonne est le label y ?",
+    choices: ["age","temperature","region","diagnostic"],
+    correct: 3,
+    cat: "CM2",
+    exp: "diagnostic = le label y que le modèle prédit."
+  },
+  {
+    q: "Fonction scikit-learn pour entraîner un modèle ?",
+    choices: ["model.train()","model.fit()","model.learn()","model.compile()"],
+    correct: 1,
+    cat: "CM2",
+    exp: "model.fit(X_train, y_train)."
+  },
+  {
+    q: "Fonction scikit-learn pour séparer données train/test ?",
+    choices: ["split_data()","train_test_split()","divide()","cross_validate()"],
+    correct: 1,
+    cat: "CM2",
+    exp: "train_test_split(X, y, test_size=0.2)."
+  },
+  {
+    q: "Valeur de test_size dans SénSanté ?",
+    choices: ["0.1","0.2","0.3","0.5"],
+    correct: 1,
+    cat: "CM2",
+    exp: "test_size=0.2 → 20% test, 80% entraînement."
+  },
+  {
+    q: "Proportion réservée à l'entraînement (train) ?",
+    choices: ["50%","60%","70%","80%"],
+    correct: 3,
+    cat: "CM2",
+    exp: "80% (test_size=0.2 → 80% train)."
+  },
+  {
+    q: "Proportion réservée au test ?",
+    choices: ["10%","20%","30%","40%"],
+    correct: 1,
+    cat: "CM2",
+    exp: "20% (test_size=0.2)."
+  },
+  {
+    q: "Fonction scikit-learn pour faire une prédiction ?",
+    choices: ["model.run()","model.apply()","model.predict()","model.call()"],
+    correct: 2,
+    cat: "CM2",
+    exp: "model.predict(nouveau_patient)."
+  },
+  {
+    q: "Fonction scikit-learn pour obtenir la probabilité par classe ?",
+    choices: ["model.confidence()","model.probability()","model.predict_proba()","model.score()"],
+    correct: 2,
+    cat: "CM2",
+    exp: "model.predict_proba()."
+  },
+  {
+    q: "Métrique simple d'évaluation d'un modèle de classification ?",
+    choices: ["RMSE","MAE","R²","Accuracy"],
+    correct: 3,
+    cat: "CM2",
+    exp: "Accuracy = % de prédictions correctes."
+  },
+  {
+    q: "Fonction scikit-learn pour calculer l'accuracy ?",
+    choices: ["mean_accuracy()","score()","accuracy_score()","evaluate()"],
+    correct: 2,
+    cat: "CM2",
+    exp: "accuracy_score(y_test, y_pred)."
+  },
+  {
+    q: "Nombre de types de sortie d'un modèle IA selon CM2 ?",
+    choices: ["1","2","3","4"],
+    correct: 2,
+    cat: "CM2",
+    exp: "3 : prédiction (classe), probabilité, texte (LLM)."
+  },
+  {
+    q: "Nom des 3 types de sortie d'un modèle IA ?",
+    choices: [
+      "Nombre, texte, image",
+      "Prédiction (classe), probabilité, texte (LLM)",
+      "JSON, XML, CSV",
+      "Entier, flottant, chaîne"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "1) Prédiction/classe  2) Probabilité  3) Texte (LLM)."
+  },
+  {
+    q: "Que contient le fichier model.pkl ?",
+    choices: [
+      "Les données d'entraînement brutes",
+      "L'algorithme + tout ce qu'il a appris + la capacité de prédire",
+      "Uniquement l'accuracy",
+      "Le code source Python"
+    ],
+    correct: 1,
+    cat: "CM2",
+    exp: "L'algo + les paramètres appris + la capacité de prédire. PAS les données brutes."
+  },
+  {
+    q: "Le fichier model.pkl contient-il les données d'entraînement ?",
+    choices: ["Oui","Non"],
+    correct: 1,
+    cat: "CM2",
+    exp: "Non. Il contient ce que le modèle A APPRIS, pas les données elles-mêmes."
+  },
+  {
+    q: "Taille approximative du fichier model.pkl de SénSanté ?",
+    choices: ["~5 Ko","~500 Ko","~50 Mo","~500 Mo"],
+    correct: 1,
+    cat: "CM2",
+    exp: "~500 Ko."
+  },
+  {
+    q: "Nombre de colonnes dans patients_dakar.csv ?",
+    choices: ["8","9","10","11"],
+    correct: 3,
+    cat: "CM2",
+    exp: "11 colonnes : age, sexe, temperature, tension_sys, toux, fatigue, maux_tete, frissons, nausee, region, diagnostic."
+  },
+  {
+    q: "Encodage des symptômes binaires dans le dataset ?",
+    choices: ["oui/non","true/false","0/1","Y/N"],
+    correct: 2,
+    cat: "CM2",
+    exp: "0 = absent, 1 = présent."
+  },
+  {
+    q: "Température moyenne d'un patient sain dans le dataset ?",
+    choices: ["36.8°C","37.5°C","38.5°C","39.4°C"],
+    correct: 0,
+    cat: "CM2",
+    exp: "sain = 36.8°C."
+  },
+  {
+    q: "Température moyenne d'un patient avec paludisme ?",
+    choices: ["36.8°C","38.5°C","39.0°C","39.4°C"],
+    correct: 3,
+    cat: "CM2",
+    exp: "paludisme = 39.4°C."
+  },
+  {
+    q: "Température moyenne d'un patient avec grippe ?",
+    choices: ["36.8°C","38.5°C","39.0°C","39.4°C"],
+    correct: 1,
+    cat: "CM2",
+    exp: "grippe = 38.5°C."
+  },
+  {
+    q: "Température moyenne d'un patient avec typhoïde ?",
+    choices: ["36.8°C","38.5°C","39.0°C","39.4°C"],
+    correct: 2,
+    cat: "CM2",
+    exp: "typhoïde = 39.0°C."
+  },
+  {
+    q: "Quelle maladie a la température moyenne la plus élevée ?",
+    choices: ["Grippe","Typhoïde","Paludisme","Sain"],
+    correct: 2,
+    cat: "CM2",
+    exp: "Paludisme = 39.4°C."
+  },
+  {
+    q: "Nombre de patients par classe : paludisme ?",
+    choices: ["76","130","136","158"],
+    correct: 2,
+    cat: "CM2",
+    exp: "136 patients (27.2%)."
+  },
+  {
+    q: "Nombre de patients par classe : grippe ?",
+    choices: ["76","130","136","158"],
+    correct: 1,
+    cat: "CM2",
+    exp: "130 patients (26.0%)."
+  },
+  {
+    q: "Nombre de patients par classe : typhoïde ?",
+    choices: ["76","130","136","158"],
+    correct: 0,
+    cat: "CM2",
+    exp: "76 patients (15.2%)."
+  },
+  {
+    q: "Nombre de patients par classe : sain ?",
+    choices: ["76","130","136","158"],
+    correct: 3,
+    cat: "CM2",
+    exp: "158 patients (31.6%)."
+  },
+  {
+    q: "Classe majoritaire du dataset ?",
+    choices: ["paludisme","grippe","typhoïde","sain"],
+    correct: 3,
+    cat: "CM2",
+    exp: "sain = 158 patients (31.6%)."
+  },
+  {
+    q: "Classe minoritaire du dataset ?",
+    choices: ["paludisme","grippe","typhoïde","sain"],
+    correct: 2,
+    cat: "CM2",
+    exp: "typhoïde = 76 patients (15.2%)."
+  },
+  {
+    q: "Proportion de patients sains dans le dataset ?",
+    choices: ["15.2%","26.0%","27.2%","31.6%"],
+    correct: 3,
+    cat: "CM2",
+    exp: "sain = 31.6%."
+  },
+  {
+    q: "Proportion de patients paludisme dans le dataset ?",
+    choices: ["15.2%","26.0%","27.2%","31.6%"],
+    correct: 2,
+    cat: "CM2",
+    exp: "paludisme = 27.2%."
+  },
+  {
+    q: "Proportion de patients grippe dans le dataset ?",
+    choices: ["15.2%","26.0%","27.2%","31.6%"],
+    correct: 1,
+    cat: "CM2",
+    exp: "grippe = 26.0%."
+  },
+  {
+    q: "Proportion de patients typhoïde dans le dataset ?",
+    choices: ["15.2%","26.0%","27.2%","31.6%"],
+    correct: 0,
+    cat: "CM2",
+    exp: "typhoïde = 15.2%."
+  },
+  {
+    q: "Nombre de régions du Sénégal dans le dataset ?",
+    choices: ["5","8","10","14"],
+    correct: 2,
+    cat: "CM2",
+    exp: "10 régions."
+  },
+  {
+    q: "Région en tête dans le dataset ?",
+    choices: ["Thiès","Saint-Louis","Tambacounda","Dakar"],
+    correct: 3,
+    cat: "CM2",
+    exp: "Dakar (~30%)."
+  },
+
+// ══════════════════════════════════════════════════════════════════
+//  LAB 1 — GIT, PYTHON, STRUCTURE PROJET
+// ══════════════════════════════════════════════════════════════════
+
+  {
+    q: "Tag Git attribué à la fin du Lab 1 ?",
+    choices: ["v1","v0","v1.0","v0.1"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "v0 (fondations)."
+  },
+  {
+    q: "Tag Git à la fin du Lab 2 ?",
+    choices: ["v0","v1","v2","v1.0"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "v1 (modèle ML)."
+  },
+  {
+    q: "Tag Git à la fin du Lab 3 ?",
+    choices: ["v1","v2","v3","v1.0"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "v2 (API FastAPI)."
+  },
+  {
+    q: "Tag Git à la fin du Lab 4 ?",
+    choices: ["v2","v3","v4","v1.0"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "v3 (Frontend Web)."
+  },
+  {
+    q: "Tag Git à la fin du Lab 5 ?",
+    choices: ["v3","v4","v5","v1.0"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "v4 (LLM Groq)."
+  },
+  {
+    q: "Tag Git à la fin du Lab 6 ?",
+    choices: ["v5","v4","v1.0","v6"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "v1.0 (déploiement Docker)."
+  },
+  {
+    q: "Nombre de commandes Git pour tout le semestre ?",
+    choices: ["5","7","10","15"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "7 commandes."
+  },
+  {
+    q: "Les 7 commandes Git du cours (complète) ?",
+    choices: [
+      "init, add, commit, push, pull, merge, rebase",
+      "init, add, commit, push, tag, status, log",
+      "clone, add, commit, push, tag, branch, checkout",
+      "init, add, commit, fetch, tag, diff, stash"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "git init, add, commit, push, tag, status, log --oneline."
+  },
+  {
+    q: "Commande Git pour initialiser un dépôt ?",
+    choices: ["git new","git create","git start","git init"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "git init."
+  },
+  {
+    q: "Nom du dossier caché créé par git init ?",
+    choices: [".github","_git",".git","git/"],
+    correct: 2,
+    cat: "Lab1",
+    exp: ".git/ — la mémoire interne de Git."
+  },
+  {
+    q: "Contenu du dossier .git/ ?",
+    choices: [
+      "Le code source Python",
+      "Les données CSV",
+      "Tout l'historique des modifications",
+      "Les dépendances pip"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: ".git/ stocke tout l'historique des modifications."
+  },
+  {
+    q: "Faut-il modifier manuellement le dossier .git/ ?",
+    choices: ["Oui, régulièrement","Non, jamais"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Non, jamais — géré uniquement par les commandes git."
+  },
+  {
+    q: "Commande Git pour préparer tous les fichiers modifiés ?",
+    choices: ["git save .","git stage .","git add .","git prepare ."],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git add ."
+  },
+  {
+    q: "Commande Git pour sauvegarder avec un message ?",
+    choices: [
+      "git save -m 'msg'",
+      "git record -m 'msg'",
+      "git commit -m 'msg'",
+      "git snapshot -m 'msg'"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git commit -m 'message'."
+  },
+  {
+    q: "Commande Git pour envoyer le code sur GitHub ?",
+    choices: ["git send","git upload","git deploy","git push"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "git push."
+  },
+  {
+    q: "Commande Git pour étiqueter une version ?",
+    choices: ["git mark","git label","git version","git tag"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "git tag v0."
+  },
+  {
+    q: "Commande Git pour voir l'état du dépôt ?",
+    choices: ["git state","git check","git status","git info"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git status."
+  },
+  {
+    q: "Commande Git pour voir l'historique (une ligne par commit) ?",
+    choices: [
+      "git history --short",
+      "git log --oneline",
+      "git show --brief",
+      "git list"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "git log --oneline."
+  },
+  {
+    q: "Commande Git pour configurer le nom global ?",
+    choices: [
+      "git set name 'Nom'",
+      "git user --name 'Nom'",
+      "git config --global user.name 'Nom'",
+      "git identity 'Nom'"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git config --global user.name 'Nom'."
+  },
+  {
+    q: "Commande Git pour configurer l'email global ?",
+    choices: [
+      "git set email 'email'",
+      "git config --global user.email 'email'",
+      "git user --email 'email'",
+      "git identity --email 'email'"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "git config --global user.email 'email'."
+  },
+  {
+    q: "Commande Git pour connecter le dépôt local à GitHub ?",
+    choices: [
+      "git connect origin URL",
+      "git link origin URL",
+      "git remote add origin URL",
+      "git attach origin URL"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git remote add origin URL."
+  },
+  {
+    q: "Commande Git pour renommer la branche en main ?",
+    choices: [
+      "git branch rename main",
+      "git rename branch main",
+      "git checkout main",
+      "git branch -M main"
+    ],
+    correct: 3,
+    cat: "Lab1",
+    exp: "git branch -M main."
+  },
+  {
+    q: "Commande pour le premier push vers GitHub ?",
+    choices: [
+      "git push",
+      "git push -u origin main",
+      "git upload main",
+      "git remote push"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "git push -u origin main (le -u établit le tracking)."
+  },
+  {
+    q: "Commande pour publier un tag (ex: v0) sur GitHub ?",
+    choices: [
+      "git push",
+      "git tag push v0",
+      "git push origin v0",
+      "git publish v0"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git push origin v0 (les tags ne partent pas avec un simple git push)."
+  },
+  {
+    q: "git push seul envoie-t-il les tags sur GitHub ?",
+    choices: ["Oui","Non, il faut git push origin v0"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Non. Les tags doivent être poussés explicitement : git push origin v0."
+  },
+  {
+    q: "Fichier pour lister les fichiers à ne pas versionner ?",
+    choices: [".gitkeep",".gitignore","README.md","requirements.txt"],
+    correct: 1,
+    cat: "Lab1",
+    exp: ".gitignore."
+  },
+  {
+    q: "Quel fichier est listé dans .gitignore de SénSanté parmi ces choix ?",
+    choices: ["README.md","exploration.py","patients_dakar.csv","venv/"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "venv/ est ignoré (ainsi que __pycache__/, *.pyc, .env, models/*.pkl)."
+  },
+  {
+    q: "models/*.pkl est-il versionné dans Git ?",
+    choices: ["Oui","Non, il est dans .gitignore"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Non — models/*.pkl est dans .gitignore (trop lourd pour GitHub)."
+  },
+  {
+    q: "Fichier qui documente le projet sur GitHub ?",
+    choices: [".gitignore","requirements.txt","README.md","setup.py"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "README.md."
+  },
+  {
+    q: "Fichier listant les bibliothèques Python avec leurs versions ?",
+    choices: [".gitignore","README.md","setup.py","requirements.txt"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "requirements.txt."
+  },
+  {
+    q: "Commande pip pour créer requirements.txt ?",
+    choices: [
+      "pip save > requirements.txt",
+      "pip export > requirements.txt",
+      "pip freeze > requirements.txt",
+      "pip list > requirements.txt"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "pip freeze > requirements.txt."
+  },
+  {
+    q: "Commande pour installer les dépendances depuis requirements.txt ?",
+    choices: [
+      "pip install requirements.txt",
+      "pip install -r requirements.txt",
+      "pip restore requirements.txt",
+      "python requirements.txt"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "pip install -r requirements.txt."
+  },
+  {
+    q: "Commande pour créer un environnement virtuel nommé venv ?",
+    choices: [
+      "virtualenv venv",
+      "pip create venv",
+      "python -m venv venv",
+      "python create venv"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "python -m venv venv."
+  },
+  {
+    q: "Commande pour activer venv sur Linux/macOS ?",
+    choices: [
+      "venv/activate",
+      "activate venv",
+      "python venv start",
+      "source venv/bin/activate"
+    ],
+    correct: 3,
+    cat: "Lab1",
+    exp: "source venv/bin/activate."
+  },
+  {
+    q: "Commande pour activer venv sur Windows ?",
+    choices: [
+      "source venv/bin/activate",
+      "activate.bat",
+      "venv\\Scripts\\activate",
+      "start venv"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "venv\\Scripts\\activate."
+  },
+  {
+    q: "Commande pour installer pandas et matplotlib ?",
+    choices: [
+      "python install pandas matplotlib",
+      "pip install pandas matplotlib",
+      "pip add pandas matplotlib",
+      "install pandas matplotlib"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "pip install pandas matplotlib."
+  },
+  {
+    q: "Nombre de dossiers créés dans SénSanté au Lab 1 ?",
+    choices: ["3","4","5","6"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "5 dossiers : data, models, api, frontend, notebooks."
+  },
+  {
+    q: "Noms des 5 dossiers créés dans SénSanté ?",
+    choices: [
+      "src, test, docs, bin, lib",
+      "data, models, api, frontend, notebooks",
+      "backend, frontend, db, assets, config",
+      "static, templates, scripts, tests, logs"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "data/, models/, api/, frontend/, notebooks/."
+  },
+  {
+    q: "Commande bash pour créer les 5 dossiers en une seule fois ?",
+    choices: [
+      "mkdir data/ models/ api/ frontend/ notebooks/",
+      "mkdir data models api frontend notebooks",
+      "md data models api frontend notebooks",
+      "create data models api frontend notebooks"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "mkdir data models api frontend notebooks."
+  },
+  {
+    q: "Dossier contenant les fichiers CSV (données patients) ?",
+    choices: ["models/","api/","data/","notebooks/"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "data/."
+  },
+  {
+    q: "Dossier contenant le modèle sérialisé (.pkl) ?",
+    choices: ["data/","api/","frontend/","models/"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "models/."
+  },
+  {
+    q: "Dossier contenant le code de l'API (FastAPI) ?",
+    choices: ["data/","models/","api/","frontend/"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "api/."
+  },
+  {
+    q: "Dossier contenant l'interface web (HTML/CSS) ?",
+    choices: ["data/","api/","models/","frontend/"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "frontend/."
+  },
+  {
+    q: "Dossier contenant les scripts d'exploration Python ?",
+    choices: ["data/","models/","api/","notebooks/"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "notebooks/."
+  },
+  {
+    q: "À quel lab est rempli le dossier models/ ?",
+    choices: ["Lab 1","Lab 2","Lab 3","Lab 4"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Lab 2 (modèle RandomForest sérialisé en model.pkl)."
+  },
+  {
+    q: "À quel lab est rempli le dossier api/ ?",
+    choices: ["Lab 1","Lab 2","Lab 3","Lab 4"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "Lab 3 (API FastAPI)."
+  },
+  {
+    q: "À quel lab est rempli le dossier frontend/ ?",
+    choices: ["Lab 1","Lab 2","Lab 3","Lab 4"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "Lab 4 (interface HTML + Tailwind CSS)."
+  },
+  {
+    q: "Nom du script d'exploration créé dans notebooks/ ?",
+    choices: ["main.py","analyse.py","exploration.py","data.py"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "exploration.py."
+  },
+  {
+    q: "Bibliothèque Python utilisée pour charger le CSV ?",
+    choices: ["numpy","matplotlib","csv","pandas"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "import pandas as pd."
+  },
+  {
+    q: "Fonction pandas pour lire un fichier CSV ?",
+    choices: ["pd.load_csv()","pd.open_csv()","pd.read_csv()","pd.import_csv()"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "pd.read_csv('data/patients_dakar.csv')."
+  },
+  {
+    q: "Méthode pandas pour afficher les 5 premières lignes ?",
+    choices: ["df.first()","df.top()","df.show()","df.head()"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "df.head()."
+  },
+  {
+    q: "Méthode pandas pour les statistiques descriptives ?",
+    choices: ["df.info()","df.summary()","df.stats()","df.describe()"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "df.describe()."
+  },
+  {
+    q: "Méthode pandas pour compter les occurrences d'une valeur ?",
+    choices: ["df['col'].count()","df['col'].unique()","df['col'].value_counts()","df['col'].mode()"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "df['col'].value_counts()."
+  },
+  {
+    q: "Commande pandas utilisée dans l'exercice 1 du Lab 1 ?",
+    choices: [
+      "df.sort_values(['sexe','diagnostic'])",
+      "df.groupby(['sexe','diagnostic']).size()",
+      "df.merge(['sexe','diagnostic'])",
+      "df.pivot_table(['sexe','diagnostic'])"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "df.groupby(['sexe','diagnostic']).size()."
+  },
+  {
+    q: "Version minimale de Python recommandée ?",
+    choices: ["2.7","3.8","3.11+","4.0"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "Python 3.11+ (exemple montré : 3.12.2)."
+  },
+  {
+    q: "Option obligatoire à cocher lors de l'installation de Python sur Windows ?",
+    choices: [
+      "Install antivirus",
+      "Add Python to PATH",
+      "Disable firewall",
+      "Enable notifications"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Add Python to PATH — sinon python est inutilisable en terminal."
+  },
+  {
+    q: "Éditeur de code recommandé ?",
+    choices: ["Atom","Sublime Text","Notepad++","VS Code"],
+    correct: 3,
+    cat: "Lab1",
+    exp: "VS Code."
+  },
+  {
+    q: "Extensions VS Code recommandées (noms) ?",
+    choices: [
+      "Git Bash + Node",
+      "Python (Microsoft) + GitLens",
+      "Prettier + ESLint",
+      "Docker + Remote SSH"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Python (Microsoft) + GitLens (GitKraken)."
+  },
+  {
+    q: "Commande pour vérifier la version de Git installée ?",
+    choices: ["git -v","git version","git --version","git check"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "git --version."
+  },
+  {
+    q: "Commande pour installer Git sur Ubuntu/Debian ?",
+    choices: [
+      "brew install git",
+      "sudo apt install git -y",
+      "choco install git",
+      "yum install git"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "sudo apt install git -y (précédé de sudo apt update)."
+  },
+  {
+    q: "Commande pour installer Git sur macOS ?",
+    choices: [
+      "sudo apt install git",
+      "choco install git",
+      "xcode-select --install",
+      "brew install git"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "xcode-select --install (souvent préinstallé)."
+  },
+  {
+    q: "Nom du dépôt GitHub recommandé pour ce projet ?",
+    choices: ["mon-projet","ia-l2","sensante","dakar-health"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "sensante."
+  },
+  {
+    q: "Visibilité du repository GitHub recommandée en Lab 1 ?",
+    choices: ["Privée","Publique","Interne","Secrète"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Publique."
+  },
+  {
+    q: "Qu'est-ce qu'un fichier 'untracked' dans git status ?",
+    choices: [
+      "Un fichier corrompu",
+      "Un fichier que Git voit mais ne suit pas encore",
+      "Un fichier supprimé",
+      "Un fichier en conflit"
+    ],
+    correct: 1,
+    cat: "Lab1",
+    exp: "Untracked = non suivi. Il faut git add puis git commit."
+  },
+  {
+    q: "Message du premier commit du Lab 1 (exact) ?",
+    choices: [
+      "'Initial commit'",
+      "'first commit'",
+      "'Lab 1 : structure projet + dataset + exploration'",
+      "'update'"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "'Lab 1 : structure projet + dataset + exploration'."
+  },
+  {
+    q: "Nombre de fichiers créés lors du premier commit (Lab 1) ?",
+    choices: ["3","4","5","6"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "5 : .gitignore, README.md, data/patients_dakar.csv, notebooks/exploration.py, requirements.txt."
+  },
+  {
+    q: "Chemin du script d'exploration dans le projet ?",
+    choices: [
+      "scripts/exploration.py",
+      "src/exploration.py",
+      "notebooks/exploration.py",
+      "data/exploration.py"
+    ],
+    correct: 2,
+    cat: "Lab1",
+    exp: "notebooks/exploration.py."
+  },
+  {
+    q: "Commande pour se déplacer dans le dossier sensante ?",
+    choices: ["go sensante","open sensante","cd sensante","mv sensante"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "cd sensante."
+  },
+  {
+    q: "Commande bash pour créer le dossier sensante ?",
+    choices: ["touch sensante","make sensante","mkdir sensante","create sensante"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "mkdir sensante."
+  },
+  {
+    q: "Durée estimée du Lab 1 ?",
+    choices: ["30 min","1 heure","2 heures","4 heures"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "2 heures."
+  },
+  {
+    q: "Nom de la compétence (tag) visée par le Lab 1 ?",
+    choices: ["C1","C4","C7","C10"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "C7 (Utiliser Git et Docker)."
+  },
+  {
+    q: "Nom du tag Git visé par le Lab 1 ?",
+    choices: ["v1","v0","v1.0","start"],
+    correct: 1,
+    cat: "Lab1",
+    exp: "v0."
+  },
+  {
+    q: "Quel lab rempli le dossier notebooks/ ?",
+    choices: ["Lab 2","Lab 3","Lab 1","Lab 4"],
+    correct: 2,
+    cat: "Lab1",
+    exp: "Lab 1 — exploration.py est créé dès le Lab 1."
+  }
+
+];
+
+/* ==========================================================================
+   MOTEUR DU QUIZ
+   ========================================================================== */
+const MIN_SCORE = 1;
+const MAX_SCORE = 4;
+const START_SCORE = 1;
+const TIMER_SECONDS = 60;
+
+let state = {
+  mode: 'chrono',        // 'chrono' | 'training'
+  score: START_SCORE,
+  pool: [],              // questions restantes, mélangées
+  askedCount: 0,
+  correctCount: 0,
+  wrongCount: 0,
+  currentQ: null,
+  timer: null,
+  timeLeft: TIMER_SECONDS,
+  answered: false,
+};
+
+/* ---- Utils ---- */
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function $(id){ return document.getElementById(id); }
+
+function show(screen){
+  ['screen-home','screen-quiz','screen-end'].forEach(id=>{
+    $(id).classList.add('hidden');
+  });
+  $(screen).classList.remove('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function flash(msg, kind){
+  const el = $('flash');
+  el.textContent = msg;
+  el.className = 'flash show ' + kind;
+  clearTimeout(window._flashTO);
+  window._flashTO = setTimeout(()=> el.classList.remove('show'), 1500);
+}
+
+/* ---- Démarrer un quiz ---- */
+function startQuiz(mode){
+  state.mode = mode;
+  state.score = START_SCORE;
+  state.pool = shuffle(QUESTIONS);
+  state.askedCount = 0;
+  state.correctCount = 0;
+  state.wrongCount = 0;
+  state.currentQ = null;
+  state.answered = false;
+  state.timeLeft = TIMER_SECONDS; // reset du timer global UNE SEULE FOIS au début
+
+  // UI
+  $('mode-badge').textContent = mode === 'chrono' ? 'MODE CHRONO' : 'ENTRAÎNEMENT';
+  $('mode-badge').className = 'badge mode' + (mode === 'training' ? ' training' : '');
+  $('timer-wrap').style.display = mode === 'chrono' ? 'flex' : 'none';
+
+  updateScoreUI();
+  show('screen-quiz');
+
+  // Démarrer le timer GLOBAL une seule fois (mode chrono)
+  if (mode === 'chrono') {
+    startGlobalTimer();
+  }
+
+  nextQuestion();
+}
+
+function updateScoreUI(){
+  $('score-current').textContent = state.score;
+}
+
+/* ---- Charger la question suivante ---- */
+function nextQuestion(){
+  // Conditions de fin (mode chrono seulement : victoire à 4)
+  if (state.mode === 'chrono' && state.score >= MAX_SCORE) {
+    return endQuiz('win');
+  }
+  if (state.pool.length === 0) {
+    // Plus de questions : on remélange pour continuer indéfiniment
+    state.pool = shuffle(QUESTIONS);
+  }
+
+  state.currentQ = state.pool.pop();
+  state.answered = false;
+  state.askedCount++;
+
+  // UI reset
+  $('explanation').classList.remove('show');
+  $('btn-next').classList.add('hidden');
+  $('q-counter').textContent = 'Q ' + state.askedCount;
+  $('q-category').textContent = state.currentQ.cat;
+  $('q-source').textContent = state.currentQ.src ? '· ' + state.currentQ.src : '';
+  $('question-text').innerHTML = escapeHTML(state.currentQ.q);
+
+  const letters = ['A','B','C','D'];
+  const choicesEl = $('choices');
+  choicesEl.innerHTML = '';
+  state.currentQ.choices.forEach((c, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="letter">${letters[idx]}</span><span class="txt">${escapeHTML(c)}</span>`;
+    btn.onclick = () => answer(idx);
+    choicesEl.appendChild(btn);
+  });
+
+  // Le timer est GLOBAL : il ne se relance jamais entre les questions.
+}
+
+function escapeHTML(s){
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    // On autorise la mise en évidence des termes techniques entre backticks
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+/* ---- Timer GLOBAL (toute la session) ---- */
+function startGlobalTimer(){
+  stopTimer();
+  updateTimer();
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    updateTimer();
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      onTimeOut();
+    }
+  }, 1000);
+}
+
+function stopTimer(){
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+}
+
+function updateTimer(){
+  const pct = Math.max(0, (state.timeLeft / TIMER_SECONDS) * 100);
+  const fill = $('timer-fill');
+  fill.style.width = pct + '%';
+  $('timer-text').textContent = state.timeLeft + ' s';
+  if (state.timeLeft <= 10) fill.classList.add('warn');
+  else fill.classList.remove('warn');
+}
+
+function onTimeOut(){
+  // Le temps GLOBAL est écoulé : fin immédiate du quiz
+  flash('⏱  Temps écoulé  —  fin du quiz', 'bad');
+  endQuiz('timeout');
+}
+
+/* ---- Gestion d'une réponse ---- */
+function answer(idx){
+  if (state.answered) return;
+  state.answered = true;
+  // NE PAS arrêter le timer : il est GLOBAL et continue jusqu'à la fin de la session.
+
+  const correct = idx === state.currentQ.correct;
+  revealAnswer(idx, false);
+
+  if (correct) {
+    state.correctCount++;
+    applyReward();
+    flash('✓  Bonne réponse  +1', 'good');
+  } else {
+    state.wrongCount++;
+    applyPenalty();
+    flash('✗  Mauvaise réponse  -1', 'bad');
+  }
+  showExplanationAndNext();
+}
+
+function revealAnswer(selectedIdx, timeout){
+  const buttons = document.querySelectorAll('.choice');
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === state.currentQ.correct) btn.classList.add('correct');
+    if (i === selectedIdx && !timeout && i !== state.currentQ.correct) btn.classList.add('wrong');
+  });
+}
+
+function applyReward(){
+  state.score = Math.min(MAX_SCORE, state.score + 1);
+  updateScoreUI();
+}
+function applyPenalty(){
+  state.score = Math.max(MIN_SCORE, state.score - 1);
+  updateScoreUI();
+}
+
+function showExplanationAndNext(){
+  // Explication systématique en mode training, ou après la réponse en chrono
+  $('explanation-text').textContent = state.currentQ.exp;
+  $('explanation').classList.add('show');
+
+  // Fin du quiz en mode chrono si on a atteint le score max
+  if (state.mode === 'chrono' && state.score >= MAX_SCORE) {
+    setTimeout(()=> endQuiz('win'), 1100);
+    return;
+  }
+
+  $('btn-next').classList.remove('hidden');
+}
+
+/* ---- Fin du quiz ---- */
+function endQuiz(reason){
+  stopTimer();
+  $('final-score').textContent = state.score;
+  $('res-answered').textContent = state.askedCount;
+  $('res-correct').textContent = state.correctCount;
+  $('res-wrong').textContent = state.wrongCount;
+  const rate = state.askedCount > 0
+    ? Math.round((state.correctCount / state.askedCount) * 100)
+    : 0;
+  $('res-rate').textContent = rate + '%';
+
+  let eyebrow, verdict;
+  if (reason === 'win') {
+    eyebrow = '✦  Score maximal atteint';
+    verdict = 'Tu as dompté le quiz — prêt pour l\'examen.';
+  } else if (reason === 'timeout') {
+    eyebrow = '⏱  Temps écoulé';
+    verdict = state.score >= 3 ? 'Presque ! Le 4 était proche.' :
+              state.score >= 2 ? 'Le temps presse en examen. Travaille la vitesse.' :
+                                 'Il faut accélérer. Révise les fondamentaux.';
+  } else if (reason === 'quit') {
+    eyebrow = 'Partie interrompue';
+    verdict = 'Reprends quand tu veux.';
+  } else {
+    eyebrow = 'Partie terminée';
+    verdict = rate >= 75 ? 'Solide. Continue comme ça.' :
+              rate >= 50 ? 'Bonne base. Encore un peu de révision.' :
+                           'Retour au cours, puis on réessaie.';
+  }
+  $('end-eyebrow').textContent = eyebrow;
+  $('verdict').textContent = verdict;
+
+  show('screen-end');
+}
+
+function quitQuiz(){
+  if (confirm('Quitter le quiz en cours ? Ton score ne sera pas enregistré.')) {
+    endQuiz('quit');
+  }
+}
+
+function restartSameMode(){
+  startQuiz(state.mode);
+}
+function goHome(){
+  stopTimer();
+  show('screen-home');
+}
+
+/* ---- Init ---- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  $('stat-total').textContent = QUESTIONS.length;
+  $('year').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>
